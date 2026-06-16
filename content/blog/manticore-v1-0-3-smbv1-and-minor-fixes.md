@@ -1,7 +1,7 @@
 ---
 title: "Manticore v1.0.3: Parts of SMBv1 and minor fixes"
 date: 2025-10-28T16:12:47Z
-description: "Manticore v1.0.3 begins laying the groundwork for SMB v1.0 support, fixes and improves the Domain Functionality Level interfaces, refactors KeyCredential for shadow credentials, and adds project governance files."
+description: "Manticore v1.0.3 lays the groundwork for SMB v1.0, improves the Domain Functionality Level interfaces, and refactors KeyCredential for shadow credentials."
 author: "Remi GASCOU (Podalirius)"
 tags: ["manticore", "release", "smb", "ldap", "keycredential"]
 draft: false

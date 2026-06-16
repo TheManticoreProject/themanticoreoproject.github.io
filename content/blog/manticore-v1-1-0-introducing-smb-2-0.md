@@ -1,7 +1,7 @@
 ---
 title: "Manticore v1.1.0: Introducing SMB 2.0"
 date: 2026-06-11T14:23:43Z
-description: "Manticore v1.1.0 brings a full SMB 2.0 implementation, a generic SMB client that negotiates and routes across SMB1/SMB2/SMB3, DCE/RPC over ncacn_ip_tcp with an endpoint mapper, MS-SRVS share/session/server enumeration, and a round of security and reliability fixes."
+description: "Manticore v1.1.0 introduces a full SMB 2.0 implementation, a generic SMB client across SMB1/2/3, DCE/RPC with an endpoint mapper, and MS-SRVS enumeration."
 author: "Remi GASCOU (Podalirius)"
 tags: ["manticore", "release", "smb", "smb2", "dcerpc", "rpc", "ntlm"]
 draft: false

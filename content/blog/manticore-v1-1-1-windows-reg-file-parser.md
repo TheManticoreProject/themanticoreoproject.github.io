@@ -1,7 +1,7 @@
 ---
 title: "Manticore v1.1.1: A Windows REG file parser, NDR64, and Remote Registry"
 date: 2026-06-16T06:41:06Z
-description: "Manticore v1.1.1 brings NDR64 support across the NDR codec, a new ms_rrp Remote Registry client with .reg file encode/decode, a Kerberos SPN parser, and security-descriptor query on the generic SMB client."
+description: "Manticore v1.1.1 adds NDR64 support, an ms_rrp Remote Registry client with .reg file encode/decode, a Kerberos SPN parser, and SMB security-descriptor queries."
 author: "Remi GASCOU (Podalirius)"
 tags: ["manticore", "release", "registry", "ndr", "rpc", "kerberos", "smb"]
 draft: false

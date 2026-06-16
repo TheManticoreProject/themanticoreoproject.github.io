@@ -1,7 +1,7 @@
 ---
 title: "Manticore v1.0.8: KeyCredentialLink refactor and cleanup"
 date: 2025-11-12T10:07:49Z
-description: "A maintenance release for the Manticore library: a refactored KeyCredentialLink and CustomKeyInformation implementation, a refactored LDAP DNWithBinary type, improved error handling, and the removal of leftover debug output from the bcrypt key code."
+description: "Manticore v1.0.8 is a maintenance release: refactored KeyCredentialLink, CustomKeyInformation and LDAP DNWithBinary, better error handling, and cleanup."
 author: "Remi GASCOU (Podalirius)"
 tags: ["manticore", "release", "keycredential", "bcrypt", "ldap", "cleanup"]
 draft: false

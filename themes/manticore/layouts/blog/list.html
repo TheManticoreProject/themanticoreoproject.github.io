@@ -44,7 +44,7 @@
       {{ range after 1 $posts }}
       <a href="{{ .RelPermalink }}" class="card card-hoverable blog-card" style="display: block;">
         {{ if .Params.image }}
-        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="blog-image">
+        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="blog-image" loading="lazy" decoding="async">
         {{ end }}
         <div class="blog-body">
           <div class="blog-meta">

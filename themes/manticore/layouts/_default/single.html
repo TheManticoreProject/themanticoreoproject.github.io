@@ -16,7 +16,7 @@
         {{ end }}
       </div>
       {{ with .Params.image }}
-      <img src="{{ . }}" alt="{{ $.Title }}" class="featured-image">
+      <img src="{{ . }}" alt="{{ $.Title }}" class="featured-image" loading="lazy" decoding="async">
       {{ end }}
       <div class="article-content">
         {{ .Content }}

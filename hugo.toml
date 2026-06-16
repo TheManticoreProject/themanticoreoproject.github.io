@@ -1,11 +1,14 @@
 baseURL = "https://themanticoreproject.com/"
-languageCode = "en-us"
+languageCode = "en-US"
 title = "The Manticore Project"
 theme = "manticore"
+enableRobotsTXT = true
 
 [params]
   description = "Crowdsourced open source offensive and defensive security tools to heighten the security posture of the community as a whole."
   longDescription = "A collective of Go developers and security researchers dedicated to building security tools with the shared goal of strengthening the overall security posture of the community."
+  author = "The Manticore Project"
+  ogimage = "og-default.png"
   githubOrg = "https://github.com/TheManticoreProject"
   discord = "https://discord.gg/TVmVFCp7ky"
   linkedin = "https://www.linkedin.com/company/themanticoreproject/"
@@ -23,6 +26,22 @@ theme = "manticore"
 
 [outputs]
   home = ["HTML", "RSS"]
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
 
 [menu]
   [[menu.main]]

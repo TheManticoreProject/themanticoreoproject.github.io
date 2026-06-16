@@ -1,7 +1,7 @@
 ---
 title: "Manticore v1.0.6: Windows CNG/BCrypt structures"
 date: 2025-11-07T09:07:33Z
-description: "Manticore v1.0.6 adds Windows CNG/BCrypt key structures including BCRYPT_DSA_KEY, completes the UUID family with v3, v4, v6 and v7, and brings naming and API consistency with the FromBytes-to-Unmarshal rename and a SID refactor."
+description: "Manticore v1.0.6 adds Windows CNG/BCrypt key structures, completes the UUID family (v3, v4, v6, v7), and brings naming and API consistency."
 author: "Remi GASCOU (Podalirius)"
 tags: ["manticore", "release", "windows", "cng", "bcrypt", "cryptography", "uuid"]
 draft: false

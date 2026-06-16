@@ -1,6 +1,11 @@
 {{ define "main" }}
 <div class="container" style="padding-top: 2rem;">
   <div class="blog-single">
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="font-size: 0.875rem; color: var(--text-60); margin-bottom: 0.75rem;">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/blog/">Blog</a> <span>/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
     <a href="/blog/" class="back-link">
       {{ partial "icons.html" "arrow-left" }}
       Back to all articles
@@ -16,12 +21,36 @@
         {{ end }}
       </div>
       {{ with .Params.image }}
-      <img src="{{ . }}" alt="{{ $.Title }}" class="featured-image">
+      <img src="{{ . }}" alt="{{ $.Title }}" class="featured-image" loading="lazy" decoding="async">
       {{ end }}
       <div class="article-content">
         {{ .Content }}
       </div>
+      <div class="post-cta" style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border, rgba(255,255,255,0.1)); color: var(--text-80);">
+        <p>Manticore is the library behind the project's tooling. Explore the <a href="/tools/">security tools</a> and <a href="/libraries/">libraries</a> built on top of it.</p>
+      </div>
     </article>
+
+    {{ $related := first 3 (.Site.RegularPages.Related .) }}
+    {{ with $related }}
+    <section class="related-posts" style="margin-top: 3rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Related releases</h2>
+      <div class="grid-3">
+        {{ range . }}
+        <a href="{{ .RelPermalink }}" class="card card-hoverable blog-card" style="display: block;">
+          <div class="blog-body">
+            <div class="blog-meta">
+              {{ partial "icons.html" "calendar" }}
+              <span>{{ .Date.Format "January 2, 2006" }}</span>
+            </div>
+            <h3>{{ .Title }}</h3>
+            <p class="excerpt">{{ .Description }}</p>
+          </div>
+        </a>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
   </div>
 </div>
 {{ end }}
