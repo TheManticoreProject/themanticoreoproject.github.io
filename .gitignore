@@ -3,6 +3,11 @@ public/
 resources/_gen/
 .hugo_build.lock
 
+# Auto-generated Manticore API docs (produced at build time by
+# scripts/gen-manticore-docs.sh; never committed)
+content/docs/manticore/
+data/manticore.yaml
+
 # OS
 .DS_Store
 Thumbs.db

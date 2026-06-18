@@ -1,0 +1,26 @@
+{{- /*
+  Recursive package navigation tree for the /docs/manticore/ section.
+  Call with: (dict "node" <section page> "current" <page being rendered>)
+  Sections with children render as collapsible <details>, auto-opened when the
+  current page lies on their path; leaf packages render as plain links.
+*/ -}}
+{{- $current := .current -}}
+<ul class="docs-tree">
+  {{- range .node.Sections.ByTitle -}}
+  {{- $hasKids := gt (len .Sections) 0 -}}
+  {{- $isActive := eq . $current -}}
+  {{- $inPath := or $isActive ($current.IsDescendant .) -}}
+  <li>
+    {{- if $hasKids -}}
+    <details{{ if $inPath }} open{{ end }}>
+      <summary class="{{ if $isActive }}active{{ end }}">
+        <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      </summary>
+      {{- partial "docs-tree.html" (dict "node" . "current" $current) -}}
+    </details>
+    {{- else -}}
+    <a class="docs-tree-leaf{{ if $isActive }} active{{ end }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{- end -}}
+  </li>
+  {{- end -}}
+</ul>

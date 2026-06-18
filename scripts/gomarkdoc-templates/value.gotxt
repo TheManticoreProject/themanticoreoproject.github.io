@@ -1,0 +1,11 @@
+{{- /*
+  Manticore docs: value (const/var) template.
+  Drops gomarkdoc's leading raw <a name="..."></a> anchor. Individual values
+  are reached through the "Constants" / "Variables" section headings (which the
+  index links to via their slugged headings), so no per-value HTML anchor is
+  needed and the output stays clean under unsafe = false.
+*/ -}}
+{{- template "doc" .Doc -}}
+{{- spacer -}}
+
+{{- codeBlock "go" .Decl -}}

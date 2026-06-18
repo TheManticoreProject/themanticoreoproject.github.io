@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ if .Parent.IsHome }}
+  {{/* /docs/ landing: list libraries that ship generated API docs */}}
+  <div class="container">
+    <div class="page-header">
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Description }}</p>
+    </div>
+    <div style="max-width: 72rem; margin: 0 auto;">
+      <div class="grid-3">
+        {{ range .Sections.ByTitle }}
+        <a href="{{ .RelPermalink }}" class="card card-hoverable docs-pkg-card">
+          <h3>{{ partial "icons.html" "book-open" }} {{ .LinkTitle }}</h3>
+          {{ with .Description }}<p class="excerpt">{{ . }}</p>{{ end }}
+          <span class="read-more">Browse reference {{ partial "icons.html" "arrow-right" }}</span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+{{ else }}
+  {{ partial "docs-shell.html" . }}
+{{ end }}
+{{ end }}

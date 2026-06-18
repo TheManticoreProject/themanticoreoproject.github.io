@@ -1,0 +1,10 @@
+{{- /*
+  Manticore docs: file template.
+  Emits only the rendered package body (no "DO NOT EDIT" banner and no
+  gomarkdoc footer). Hugo front matter is prepended by gen-manticore-docs.sh,
+  which keeps YAML escaping out of the Go template layer.
+*/ -}}
+{{- range .Packages -}}
+	{{- template "package" . -}}
+	{{- spacer -}}
+{{- end -}}
