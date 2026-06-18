@@ -1,0 +1,22 @@
+{{- /*
+  Manticore docs: example template.
+  Replaces gomarkdoc's default <details><summary> accordion (raw HTML, which
+  Hugo drops under unsafe = false) with a plain Markdown heading plus code
+  block so examples render in the static site.
+*/ -}}
+{{- rawHeader 4 .Title -}}
+{{- spacer -}}
+
+{{- template "doc" .Doc -}}
+{{- spacer -}}
+
+{{- codeBlock "go" .Code -}}
+
+{{- if .HasOutput -}}
+	{{- spacer -}}
+
+	{{- rawHeader 5 "Output" -}}
+	{{- spacer -}}
+
+	{{- codeBlock "" .Output -}}
+{{- end -}}

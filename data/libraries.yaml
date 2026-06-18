@@ -4,6 +4,7 @@
   icon: "shield"
   stars: 131
   githubUrl: "https://github.com/TheManticoreProject/Manticore"
+  docsUrl: "/docs/manticore/"
   features:
     - "Cross-platform compatibility"
     - "Common security tool patterns"

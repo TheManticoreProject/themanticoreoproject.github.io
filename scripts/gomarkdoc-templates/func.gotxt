@@ -1,0 +1,28 @@
+{{- /*
+  Manticore docs: func template.
+  Renders the symbol header as a real Markdown heading carrying an explicit
+  goldmark id attribute ({#anchor}) instead of gomarkdoc's default raw
+  <a name="..."></a> HTML. This keeps the output renderable with Hugo's
+  markup.goldmark.renderer.unsafe = false while preserving the in-page anchor
+  links produced by the index template (which point at #.Anchor).
+*/ -}}
+{{- if .Receiver -}}
+	{{- codeHref .Location | link (escape .Name) | printf "func \\(%s\\) %s" (escape .Receiver) | rawHeader .Level }} {#{{ .Anchor }}}
+{{- else -}}
+	{{- codeHref .Location | link (escape .Name) | printf "func %s" | rawHeader .Level }} {#{{ .Anchor }}}
+{{- end -}}
+{{- spacer -}}
+
+{{- codeBlock "go" .Signature -}}
+{{- spacer -}}
+
+{{- template "doc" .Doc -}}
+
+{{- if len .Examples -}}
+	{{- spacer -}}
+
+	{{- range (iter .Examples) -}}
+		{{- template "example" .Entry -}}
+		{{- if (not .Last) -}}{{- spacer -}}{{- end -}}
+	{{- end -}}
+{{- end -}}

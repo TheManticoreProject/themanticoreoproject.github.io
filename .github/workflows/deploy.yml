@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"   # daily: pick up new Manticore releases in the API docs
 
 permissions:
   contents: read
@@ -34,6 +36,16 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+
+      - name: Generate Manticore API docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/gen-manticore-docs.sh
 
       - name: Setup Pages
         id: pages

@@ -1,0 +1,69 @@
+{{- /*
+  Shared shell for the Go API documentation pages (list + single).
+  Renders the sidebar package tree, breadcrumbs, the version banner, the
+  gomarkdoc-generated content, and (for branch sections) a grid of subpackages.
+*/ -}}
+{{- $root := .Site.GetPage "/docs/manticore" -}}
+<div class="container docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-sidebar-head">
+      <a href="{{ $root.RelPermalink }}">{{ partial "icons.html" "book-open" }} Manticore</a>
+      {{- with .Site.Data.manticore.docs_version }}<span class="docs-version">{{ . }}</span>{{ end -}}
+    </div>
+    <nav class="docs-nav">
+      {{- partial "docs-tree.html" (dict "node" $root "current" .) -}}
+    </nav>
+  </aside>
+
+  <div class="docs-main">
+    <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+      {{- range .Ancestors.Reverse -}}
+        <a href="{{ .RelPermalink }}">{{ if .IsHome }}Home{{ else }}{{ .LinkTitle }}{{ end }}</a>
+        <span class="sep">/</span>
+      {{- end -}}
+      <span class="current">{{ .LinkTitle }}</span>
+    </nav>
+
+    {{- if .Params.isDocsRoot }}
+    <div class="page-header" style="padding: 1.5rem 0 2rem;">
+      <h1>Manticore API Reference</h1>
+      <p>{{ .Description }}</p>
+    </div>
+    {{- end }}
+
+    {{- with .Site.Data.manticore }}
+    <div class="docs-banner">
+      {{ partial "icons.html" "file-text" }}
+      <span>
+        Generated from
+        <a href="https://github.com/TheManticoreProject/Manticore/tree/{{ .docs_version }}" target="_blank" rel="noopener noreferrer">Manticore</a>
+        <strong>{{ .docs_version }}</strong>{{ with .package_count }} &bull; {{ . }} packages{{ end }}.
+      </span>
+      {{- with $.Params.importPath }}
+      <a class="docs-pkggo" href="https://pkg.go.dev/{{ . }}" target="_blank" rel="noopener noreferrer">
+        {{ partial "icons.html" "external-link" }} View on pkg.go.dev
+      </a>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <div class="article-content docs-content">
+      {{ .Content }}
+    </div>
+
+    {{- with .Sections.ByTitle }}
+    <section class="docs-subpackages">
+      <h2>Subpackages</h2>
+      <div class="grid-3">
+        {{- range . }}
+        <a href="{{ .RelPermalink }}" class="card card-hoverable docs-pkg-card">
+          <h3>{{ partial "icons.html" "package" }} {{ .LinkTitle }}</h3>
+          {{- with .Description }}<p class="excerpt">{{ . }}</p>{{ end }}
+          <span class="read-more">Open {{ partial "icons.html" "arrow-right" }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</div>
