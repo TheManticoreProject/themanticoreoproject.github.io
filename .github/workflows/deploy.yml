@@ -41,6 +41,7 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "stable"
+          cache: false   # no root go.mod; the module is cloned at runtime by gen-manticore-docs.sh
 
       - name: Generate Manticore API docs
         env:
